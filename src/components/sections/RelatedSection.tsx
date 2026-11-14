@@ -6,8 +6,8 @@ export function RelatedSection({ locale }: { locale: Locale }) {
   const language = locale === "en" ? "en" : "zh";
   const items = [
     { href: "https://logo.ascooo.com", image: `/assets/img/related/${language}/logotype_${language}.png`, label: locale === "en" ? "Logotype finder" : "標準字尋找工具" },
-    { href: "https://resonance.ascooo.com", image: "/assets/img/related/resonance.png", label: "RESONANCE" },
-    { href: locale === "en" ? "/en" : "/", image: "/assets/img/related/impactcopilot.png", label: "Impact Copilot" },
+    { href: "https://music.ascooo.com", image: "/assets/img/related/ascooo-music.png", label: "Ascooo Music" },
+    { href: "https://impact-copilot.incp.app/", image: "/assets/img/related/impactcopilot.png", label: "Impact Copilot" },
     { href: locale === "en" ? "/en" : "/", image: `/assets/img/related/${language}/nolink_${language}.png`, label: locale === "en" ? "Nothing here" : "這裡沒東西" },
   ];
   return (
