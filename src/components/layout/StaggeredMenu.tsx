@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { markSkipOpeningTransitionForNextNavigation } from "@/lib/navigation-transition";
 import type { Locale } from "@/types/content";
 import { SocialLinks } from "./SocialLinks";
@@ -17,11 +17,12 @@ interface StaggeredMenuProps {
   locale: Locale;
   homeHref: string;
   items: StaggeredMenuItem[];
+  account: ReactNode;
 }
 
 const LAYER_COLORS = ["var(--color-accent)", "var(--color-accent-alt)"];
 
-export function StaggeredMenu({ locale, homeHref, items }: StaggeredMenuProps) {
+export function StaggeredMenu({ locale, homeHref, items, account }: StaggeredMenuProps) {
   const pathname = usePathname();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -70,6 +71,7 @@ export function StaggeredMenu({ locale, homeHref, items }: StaggeredMenuProps) {
     if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
       if (event.key === "Escape") {
         event.preventDefault();
         setMenuOpen(false);
@@ -80,7 +82,7 @@ export function StaggeredMenu({ locale, homeHref, items }: StaggeredMenuProps) {
       if (event.key !== "Tab" || !wrapperRef.current) return;
       const focusable = Array.from(
         wrapperRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
-      ).filter((element) => element.tabIndex !== -1);
+      ).filter((element) => element.tabIndex !== -1 && !element.closest("[inert]"));
       if (!focusable.length) return;
 
       const first = focusable[0];
@@ -181,11 +183,14 @@ export function StaggeredMenu({ locale, homeHref, items }: StaggeredMenuProps) {
               );
             })}
           </ol>
-          <SocialLinks
-            className="sm-menu__social"
-            ariaLabel={locale === "zh-TW" ? "社群媒體連結" : "Social links"}
-            tabIndex={isOpen ? 0 : -1}
-          />
+          <div className="sm-menu__footer">
+            <SocialLinks
+              className="sm-menu__social"
+              ariaLabel={locale === "zh-TW" ? "社群媒體連結" : "Social links"}
+              tabIndex={isOpen ? 0 : -1}
+            />
+            {isOpen && account}
+          </div>
         </div>
       </nav>
     </div>

@@ -227,10 +227,10 @@ body[data-menu-open] {
     gap: clamp(10px, 1.8vh, 16px);
   }
 
-  .sm-menu__social {
+  .sm-menu__footer {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
     margin-top: auto;
     padding-top: 32px;
     color: var(--color-bg);
@@ -241,10 +241,16 @@ body[data-menu-open] {
       transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .sm-menu[data-open] .sm-menu__social {
+  .sm-menu[data-open] .sm-menu__footer {
     opacity: 1;
     transform: translateY(0);
     transition-delay: 0.68s;
+  }
+
+  .sm-menu__social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .sm-menu__social a {
@@ -352,7 +358,7 @@ body[data-menu-open] {
   .sm-menu__layer,
   .sm-menu__panel,
   .sm-menu__item-label,
-  .sm-menu__social {
+  .sm-menu__footer {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }

@@ -7,6 +7,7 @@ import { localizeHref } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/types/content";
 import { StaggeredMenu, type StaggeredMenuItem } from "./StaggeredMenu";
+import { MemberMenu, useMemberProfile } from "./MemberMenu";
 
 interface HeaderProps {
   locale: Locale;
@@ -15,6 +16,7 @@ interface HeaderProps {
 
 export function Header({ locale, navigation }: HeaderProps) {
   const pathname = usePathname();
+  const profile = useMemberProfile();
   const languageRef = useRef<HTMLDivElement>(null);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -74,6 +76,7 @@ export function Header({ locale, navigation }: HeaderProps) {
               <Link className={`l-lang__btn${locale === "en" ? " is-active" : ""}`} href={enHref}>English</Link>
             </div>
           </div>
+          <MemberMenu english={locale === "en"} profile={profile} />
         </div>
       </header>
 
@@ -81,6 +84,7 @@ export function Header({ locale, navigation }: HeaderProps) {
         locale={locale}
         homeHref={localizeHref("/", locale)}
         items={mobileMenuItems}
+        account={<MemberMenu english={locale === "en"} profile={profile} mobile />}
       />
     </>
   );
