@@ -11,7 +11,7 @@ export function AboutPageContent({ locale }: { locale: Locale }) {
   return (
     <section className="p-about-page"><div className="p-about-page__container">
       <SectionTitle title={dictionary.about_page.title} caption={dictionary.about_page.cap} as="h1" />
-      <div className="p-about-page__hero js-reveal-scale"><div className="p-about-page__hero-bg" aria-hidden="true">Animation × Creation<br />= Ascooo</div><h2 className="p-about-page__hero-text">Animation × Creation<br />= Ascooo</h2></div>
+      <div className="p-about-page__hero js-reveal-scale"><div className="p-about-page__hero-bg" aria-hidden="true">Entertainment × Creation<br />= Ascooo</div><h2 className="p-about-page__hero-text">Entertainment × Creation<br />= Ascooo</h2></div>
       <div className="p-about-page__body">
         <section className="p-about-page__section js-reveal"><h3 className="p-about-page__section-title">{headings[0]}</h3><p className="p-about-page__text"><strong>Ascooo</strong>{aboutText}</p></section>
         <section className="p-about-page__section js-reveal"><h3 className="p-about-page__section-title">{headings[1]}</h3><p className="p-about-page__text">{dictionary.purpose.text1}</p><p className="p-about-page__text">{dictionary.purpose.text2}</p></section>

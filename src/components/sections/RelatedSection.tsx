@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/types/content";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -13,7 +14,25 @@ export function RelatedSection({ locale }: { locale: Locale }) {
   return (
     <section className="p-related" aria-labelledby="related-title"><div className="p-related__container">
       <SectionTitle title="Links" caption={locale === "en" ? "Related Websites" : "相關網站"} id="related-title" />
-      <ul className="p-related__grid">{items.map((item) => <li className="p-related__item js-reveal" key={item.label}>{item.href.startsWith("http") ? <a href={item.href} className="p-related-card" aria-label={item.label} target="_blank" rel="noopener noreferrer"><img src={item.image} alt={item.label} loading="lazy" /></a> : <Link href={item.href} className="p-related-card" aria-label={item.label}><img src={item.image} alt={item.label} loading="lazy" /></Link>}</li>)}</ul>
+      <ul className="p-related__grid">
+        {items.map((item) => {
+          const image = <Image src={item.image} alt={item.label} fill unoptimized />;
+
+          return (
+            <li className="p-related__item js-reveal" key={item.label}>
+              {item.href.startsWith("https://") ? (
+                <a href={item.href} className="p-related-card" aria-label={item.label} target="_blank" rel="noopener noreferrer">
+                  {image}
+                </a>
+              ) : (
+                <Link href={item.href} className="p-related-card" aria-label={item.label}>
+                  {image}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </div></section>
   );
 }

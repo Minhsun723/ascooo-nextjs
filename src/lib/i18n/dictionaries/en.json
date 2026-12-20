@@ -17,9 +17,7 @@
     "more": "More"
   },
   "about": {
-    "catch": "Animation × Creation\n= Ascooo",
-    "text": "<strong>Ascooo</strong> is dedicated to bringing high-quality content to everyone. We believe every work carries the soul of its creators, and our mission is to connect these stories with the hearts of many.",
-    "note": "※ The brand name \"Ascooo\" is born from the fusion of \"Animation\" and \"Creation,\" symbolizing the infinite possibilities of anime and creativity."
+    "text": "<strong>Ascooo</strong> is dedicated to bringing high-quality entertainment to everyone. We believe every work carries the soul of its creators, and our mission is to connect these stories with the hearts of many."
   },
   "purpose": {
     "title": "Purpose",
@@ -29,7 +27,7 @@
   "company": {
     "title": "Company",
     "name_label": "Company Name",
-    "name_value": "Ascooo Inc.",
+    "name_value": "Ascooo",
     "capital_label": "Capital",
     "capital_value": "—",
     "representatives_label": "Representatives",

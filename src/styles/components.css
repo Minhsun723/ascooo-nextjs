@@ -248,12 +248,6 @@
 .c-news-item__title {
   position: relative;
   z-index: 1;
-  transition: transform 0.4s var(--ease-out-expo), color 0.4s ease;
-}
-
-.c-news-item:hover .c-news-item__date,
-.c-news-item:hover .c-news-item__title {
-  transform: translateX(12px);
 }
 
 .c-news-item:hover .c-news-item__title {
@@ -262,7 +256,9 @@
 
 .c-news-item__date {
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-weight: 400;
+  inline-size: 5.5rem;
   flex-shrink: 0;
   display: flex;
   align-items: baseline;
@@ -282,6 +278,7 @@
 .c-news-item__title {
   font-size: var(--fs-body);
   line-height: 1.6;
+  transition: color 0.4s ease;
 }
 
 /* ---- Company Data Table ---- */

@@ -40,6 +40,35 @@ export const workCards: WorkItem[] = [
 
 export const newsItems: NewsItem[] = [
   {
+    slug: "ascooo-accounts-registration",
+    title: "Ascooo Accounts 即日起開放註冊",
+    date: "2026.12.20",
+    paragraphs: ["Ascooo Accounts 即日起開放註冊，歡迎前往帳號中心建立帳號。"],
+    image: {
+      src: "/assets/img/ascooo-accounts.svg",
+      alt: "Ascooo Accounts",
+      width: 670,
+      height: 260,
+    },
+    externalUrl: "https://accounts.ascooo.com/register",
+  },
+  {
+    slug: "ascooo-music-launch",
+    title: "Ascooo Music 正式上線",
+    date: "2026.10.12",
+    paragraphs: [
+      "Ascooo Music 網頁版正式上線。",
+      "預計 2027/01/01 開放申請測試。",
+    ],
+    image: {
+      src: "/assets/img/related/ascooo-music.png",
+      alt: "Ascooo Music Logo",
+      width: 670,
+      height: 260,
+    },
+    externalUrl: "https://music.ascooo.com",
+  },
+  {
     slug: "1",
     title: "網站正式上線",
     date: "2026.06.01",
@@ -47,33 +76,6 @@ export const newsItems: NewsItem[] = [
       "感謝各位對 Ascooo 的支持與愛護，我們的官方網站於今日正式上線了。",
       "我們將透過這個平台，為大家帶來更多關於我們的最新消息、作品與服務。未來也將陸續增加更多功能，提供更完善的使用體驗。",
       "敬請期待，並歡迎隨時給予我們寶貴的意見與指教。",
-    ],
-  },
-  {
-    slug: "2",
-    title: "Ascooo 公司成立消息",
-    date: "2026.05.15",
-    paragraphs: [
-      "我們很高興地宣布，Ascooo 於今日正式成立。",
-      "我們致力於提供最優質的設計與開發服務，結合創新思維與專業技術，為客戶打造卓越的數位體驗。這是一個全新的開始，我們期待未來能與更多優秀的夥伴合作，共創佳績。",
-    ],
-  },
-  {
-    slug: "3",
-    title: "首部合作作品正式公告",
-    date: "2026.04.20",
-    paragraphs: [
-      "經過數月的努力，我們很高興與大家分享我們的首部合作作品。",
-      "這是一個極具挑戰性且充滿創意的專案，感謝團隊成員的辛勤付出與合作夥伴的信任。我們將在近期的「作品」頁面中發布更多詳細資訊，敬請鎖定我們的最新動態。",
-    ],
-  },
-  {
-    slug: "4",
-    title: "品牌形象識別系統發布",
-    date: "2026.03.10",
-    paragraphs: [
-      "為了更好地傳達我們的核心理念與價值，我們於今日正式發布全新的品牌形象識別系統。",
-      "新標誌融合了現代感與獨特性，象徵著我們對於創新與卓越的不懈追求。未來，我們將以全新的面貌，繼續為大家帶來更優質的服務與作品。",
     ],
   },
 ];

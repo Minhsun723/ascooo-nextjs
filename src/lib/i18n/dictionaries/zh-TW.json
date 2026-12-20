@@ -17,9 +17,7 @@
     "more": "More"
   },
   "about": {
-    "catch": "Animation × Creation\n= Ascooo",
-    "text": "<strong>Ascooo</strong> 致力於將高品質內容帶給大家。我們深信每一部作品都承載著創作者的靈魂，而我們的使命就是讓這些故事觸及更多人心。",
-    "note": "※ Ascooo 品牌名稱源自「Animation」與「Creation」的結合，象徵動畫與創意的無限可能。"
+    "text": "<strong>Ascooo</strong> 致力於將高品質的娛樂內容帶給大家。我們深信每一部作品都承載著創作者的靈魂，而我們的使命就是讓這些故事觸及更多人心。"
   },
   "purpose": {
     "title": "Purpose",
@@ -29,7 +27,7 @@
   "company": {
     "title": "Company",
     "name_label": "公司名稱",
-    "name_value": "Ascooo Inc.",
+    "name_value": "Ascooo",
     "capital_label": "資本額",
     "capital_value": "—",
     "representatives_label": "代表人",

@@ -14,6 +14,13 @@ export interface NewsItem {
   title: string;
   date: string;
   paragraphs: string[];
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  externalUrl?: string;
 }
 
 export interface StatusHistoryDay {
