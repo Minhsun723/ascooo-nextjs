@@ -18,6 +18,12 @@
   margin: 48px auto 0;
 }
 
+.p-privacy__last-updated {
+  margin-bottom: 24px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+}
+
 .p-privacy__section {
   margin-bottom: 40px;
 }

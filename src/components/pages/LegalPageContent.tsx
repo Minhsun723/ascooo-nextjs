@@ -4,6 +4,11 @@ import { localizeHref } from "@/lib/i18n/config";
 import type { Locale } from "@/types/content";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
+const legalLastUpdated = {
+  privacy: "2026-08-26",
+  terms: "2026-08-26",
+} as const;
+
 const privacy = {
   "zh-TW": [
     ["個人資訊的收集", "本網站可能在您使用服務時收集必要的個人資訊。收集的資訊將僅用於提供服務及改善使用體驗。"],
@@ -22,6 +27,11 @@ const privacy = {
 export function LegalPageContent({ locale, type }: { locale: Locale; type: "privacy" | "terms" }) {
   const dictionary = getDictionary(locale);
   const page = type === "privacy" ? dictionary.privacy_page : dictionary.terms_page;
+  const lastUpdated = legalLastUpdated[type];
+  const formattedLastUpdated = new Intl.DateTimeFormat(locale === "en" ? "en-US" : locale, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(lastUpdated));
   const sections = type === "privacy"
     ? privacy[locale]
     : Array.from({ length: 6 }, (_, index) => [dictionary.terms_page[`section${index + 1}_title` as keyof typeof dictionary.terms_page], dictionary.terms_page[`section${index + 1}_text` as keyof typeof dictionary.terms_page]] as const);
@@ -31,6 +41,10 @@ export function LegalPageContent({ locale, type }: { locale: Locale; type: "priv
     : locale === "en" ? "If you have questions about this Privacy Policy, please contact us." : "如果您對本隱私權政策有任何疑問，請透過聯絡我們頁面與我們聯繫。";
   return (
     <section className="p-privacy"><div className="p-privacy__container"><SectionTitle title={page.title} caption={page.cap} as="h1" /><div className="p-privacy__body">
+      <p className="p-privacy__last-updated">
+        {locale === "en" ? "Last updated: " : "最後更新日期："}
+        <time dateTime={lastUpdated}>{formattedLastUpdated}</time>
+      </p>
       {sections.map(([title, text]) => <section className="p-privacy__section js-reveal" key={title}><h2 className="p-privacy__section-title">{title}</h2><p className="p-privacy__text">{text}</p></section>)}
       <section className="p-privacy__section js-reveal"><h2 className="p-privacy__section-title">{contactTitle}</h2><p className="p-privacy__text">{contactText} <Link href={localizeHref("/contact", locale)} style={{ textDecoration: "underline" }}>{dictionary.nav.contact}</Link></p></section>
     </div></div></section>
