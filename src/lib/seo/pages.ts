@@ -12,6 +12,7 @@ const descriptions = {
     "/news": "Ascooo 最新消息與公告。",
     "/status": "Ascooo 系統與服務運作狀態。",
     "/privacy": "Ascooo 隱私權政策。",
+    "/privacy/music": "Ascooo Music 隱私權政策，說明 App 和伺服器如何處理個人資料。",
     "/terms": "Ascooo 使用者條款。",
   },
   en: {
@@ -23,6 +24,7 @@ const descriptions = {
     "/news": "The latest news and announcements from Ascooo.",
     "/status": "Current system and service status for Ascooo.",
     "/privacy": "Ascooo Privacy Policy.",
+    "/privacy/music": "The Ascooo Music Privacy Policy explains how the app and its servers handle personal data.",
     "/terms": "Ascooo Terms of Service.",
   },
 } as const;
@@ -36,6 +38,7 @@ const titles: Record<keyof typeof descriptions["zh-TW"], string> = {
   "/news": "News — Ascooo",
   "/status": "Status — Ascooo",
   "/privacy": "Privacy Policy — Ascooo",
+  "/privacy/music": "Privacy Policy — Ascooo Music",
   "/terms": "Terms of Service — Ascooo",
 };
 
