@@ -20,7 +20,7 @@
 }
 
 .member-menu__panel {
-  --member-panel-offset: -10px;
+  --member-panel-offset: -6px;
   position: absolute;
   z-index: 2;
   top: calc(100% + 8px);
@@ -38,16 +38,17 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(var(--member-panel-offset)) scale(.95);
+  transform: translate3d(0, var(--member-panel-offset), 0);
+  will-change: transform, opacity;
   transform-origin: top right;
-  transition: opacity .4s ease, transform .5s var(--ease-out-expo), visibility .4s ease;
+  transition: opacity .22s ease, transform .28s var(--ease-out-expo), visibility .22s ease;
 }
 
 .member-menu__panel[data-open] {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .member-menu--desktop .member-menu__panel::before {
@@ -120,7 +121,7 @@
 }
 
 .member-menu--mobile .member-menu__panel {
-  --member-panel-offset: 10px;
+  --member-panel-offset: 6px;
   top: auto;
   bottom: calc(100% + 8px);
   transform-origin: bottom right;
